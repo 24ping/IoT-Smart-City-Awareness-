@@ -1,0 +1,2 @@
+# SmartCityAwareness
+Hamza's Project
