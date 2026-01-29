@@ -7,11 +7,11 @@
    - Contains the results of the CLAP model.
 3. Future Work
    - Enhancement that will push this project further ahead. 
-4. File Structure 
-   - Describes what each directory holds and its benefit to the project.
-5. Setup
+4. Setup
    - Contains the Hardware, Software, Packages, and the tests to run and reproduce this project. 
-4. TLDR
+5. File Structure 
+   - Describes what each directory holds and its benefit to the project.
+6. TLDR
    - A shorter summary combining the Introduction, Setup, and the results to quickly run a reproduce the project
 
 # Introduction
@@ -50,11 +50,92 @@ On the other aspect, the IoT node should be able to stream the audio and keep th
 
 ![Figure 5](Documentation/Images/Sound_Server_from_Esp.png)
 
-Finally, to be able to determine if the sound is appropriately received and no losses occurred, a physical inspection can be done through the stored audio files located in the server. The [Figure 6: Audio Collected from the ESP32](Documentation/Audio/Unit_Test_Audio/Esp_Audio_Test_collect.wav)
+Finally, to be able to determine if the sound is appropriately received and no losses occurred, a physical inspection can be done through the stored audio files located in the server. The [Audio 1: Sound Collected from the ESP32](Documentation/Audio/Unit_Test_Audio/Esp_Audio_Test_collect.wav)
 
 <audio controls>
+  <source src="Documentation/Audio/Unit_Test_Audio/Esp_Audio_Test_collect.mp3" type="audio/mpeg">
   <source src="Documentation/Audio/Unit_Test_Audio/Esp_Audio_Test_collect.wav" type="audio/wav">
+  <source src="Documentation/Audio/Unit_Test_Audio/Esp_Audio_Test_collect.ogg" type="audio/ogg">
   Your browser does not support the audio element.
 </audio>
 
 3. **Real Time Sound Classification Results**
+
+The first step is to ensure that the model `CLAP` can run smoothly in the background of the server, while also being able to classify test sounds. The [Figure 7: Server Loading CLAP](Documentation/Images/Server_Model_Loading.png) demonstrates successfully that the sever can handle the `CLAP` model and it's rendered perfectly.
+
+![Figure 7](Documentation/Images/Server_Model_Loading.png)
+
+The next step is to run the `ESP32` configuration and simultaneously run the server, and see if the server is capable of both accepting the `IoT` node connection and describing the sounds collected.
+
+The [Figure 8: IoT Node Status](Documentation/Images/ESP_2_Server_Clap.png) displays perfectly the node connected to the local network, connected to the serve, and that the sounds are being streamed.
+
+![Figure 8](Documentation/Images/ESP_2_Server_Clap.png)
+
+The final run is to examine the connections to the server and see if the node is connected, the `CLAP` model is initialized, and that the sounds are being transcribed. The [Figure 9: (Clap Model and IoT Client Logs at the Server]()
+
+![Figure 9](Documentation/Images/Server_Esp_Clap_Init.png)
+
+As for testing the sounds of a certain environment, I used multiple audios in quite room background that contains different emotions to test that the server is capable of tracing them. The sound used for this are police sirens, neutral room environment, and a person screaming for help.
+
+The [Audio 2: Police Sirens](Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000431.mp3) tested on the server provides these results  [Figure 10: Transcribing The Siren Sounds](Documentation/Images/Police_Sirens_Results.png) that proves that the model is working correctly and able to determine the danger by describing and categorizing the sounds in that environment through `Zero Shot Inference`. 
+
+
+<audio controls>
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000431.mp3" type="audio/mpeg">
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000431.wav" type="audio/wav">
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000431.ogg" type="audio/ogg">
+</audio>
+
+![Figure 10](Documentation/Images/Police_Sirens_Results.png)
+
+The same results can be noted for the [Audio 3: Person Screams](Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000511.mp3) and [Audio 4: Quiet Room](Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000451.wav") which their results can be noted in the [Figure 11: Transcribing The Person Screams](Documentation/Images/Screams_Results.png) and [Figure 12: Transcribing the Quiet Room with Background Noise](Documentation/Images/Background_Noise_Results.png). 
+
+<audio controls>
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000511.mp3" type="audio/mpeg">
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000511.mp3" type="audio/wav">
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000511.ogg" type="audio/ogg">
+  Your browser does not support the audio element.
+</audio>
+
+![Figure 11](Documentation/Images/Screams_Results.png)
+
+
+
+<audio controls>
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000451.mp3" type="audio/mpeg">
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000451.wav" type="audio/wav">
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000451.ogg" type="audio/ogg">
+  Your browser does not support the audio element.
+</audio>
+
+![Figure 12](Documentation/Images/Background_Noise_Results.png)
+
+
+
+
+# Future Work
+- software
+
+DevOps for creating the envireemnt 
+
+- Hardware
+
+stable mic to esp connection to remove static noise
+add filter for static noises
+
+- Model
+
+tunned to emergency specific sound, create negligible sound classes
+
+- next steps
+
+include sound  localization and camera direction 
+
+# Setup
+
+# File Structure
+
+# Tl;DR
+- **Main Idea**
+- **SetUp**
+
