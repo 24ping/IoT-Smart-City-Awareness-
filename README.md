@@ -32,11 +32,11 @@ The logical and high level architecture of the IoT solution is attached below as
 # Results
 1. **ESP32 and Server Configuration**
 
-To quantify the success of the project we need to ensure that first the `ESP32` is configured accordingly and is able to connect to any server. For this project it's a python server deployed on a ubuntu machine, and the [Figure 2](Documentation/Images/Esp_2_Server.png) confirms the established connection from the `ESP32` to the sever. 
+To quantify the success of the project we need to ensure that first the `ESP32` is configured accordingly and is able to connect to any server. For this project it's a python server deployed on a ubuntu machine, and the [Figure 2: Server First Client Connection](Documentation/Images/Esp_2_Server.png) confirms the established connection from the `ESP32` to the sever. 
 
 ![Figure 2](Documentation/Images/Esp_2_Server.png)
 
-While [Figure 3](Documentation/Images/Server_2_Esp.png) confirms the successful `ESP32` configuration being able to connect to the internet as well as pinging the server.
+While [Figure 3: Esp Connecting to the Server](Documentation/Images/Server_2_Esp.png) confirms the successful `ESP32` configuration being able to connect to the internet as well as pinging the server.
 
 ![Figure 3](Documentation/Images/Server_2_Esp.png)
 
@@ -92,7 +92,7 @@ The same results can be noted for the [Audio 3: Person Screams](Documentation/Au
 
 <audio controls>
   <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000511.mp3" type="audio/mpeg">
-  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000511.mp3" type="audio/wav">
+  <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000511.wav" type="audio/wav">
   <source src="Documentation/Audio/CLAP_ESP_Server_Audio_Collected/stream_20260119_000511.ogg" type="audio/ogg">
   Your browser does not support the audio element.
 </audio>
@@ -114,22 +114,38 @@ The same results can be noted for the [Audio 3: Person Screams](Documentation/Au
 
 
 # Future Work
-- software
+- **Software**
 
-DevOps for creating the envireemnt 
+To further enhance the project compatibility with different development environment there will be a need of a `DevOps Pipeline` that will automatically setup the environment for future developers.
 
-- Hardware
+The other aspect is for enhancing multi node connection which will need a kind of `ID` for each client to identify sessions. Moreover, by adding an `ID` and a `DevOps Pipeline` through tools such `Ansible` we can push periodic updates and deactivate nodes in case of malfunctioning.
 
-stable mic to esp connection to remove static noise
-add filter for static noises
+The final upgrade will be to add a `single pane of glass` that will serve as God dashboard for the tracing of all the nodes and the servers deployed as well as the resources consumed. 
 
-- Model
+- **Hardware**
 
-tunned to emergency specific sound, create negligible sound classes
+At the `ESP32` and `MIC` level the upgrade will be to stabilize them and include filters to remove the static noise of the signals.
 
-- next steps
+As for the `Server` implementation it can go as far as being deployed in a `Public Cloud Provider` which will help with the `CRNN` model `CLAP` in terms of efficiency and resources consumed. Or increasing the available resources on the physical `Raspberry Pi`
 
-include sound  localization and camera direction 
+
+- **Model**
+
+The `CLAP` can be further enhanced and tunned to specific case scenarios specially for the `Zero shot Inference` by providing detailed classes of the targeted sounds and emotions to be retrieved.
+
+- **Security Consideration**
+
+The first part that can be enhanced in terms of security is the data at rest. Since we are dealing with `IoT` devices and to reduce the overhead, the collected sounds are not encrypted at the level of the devices but later on when sent to the server. To improve, the best approach would be to implement a mechanism that would erase the data once compromised, or install a `TPM` that would encrypt the data and not increase the overhead processing.
+
+
+- **Next Steps**
+
+What would rend this project innovative are two implementations: `Sound Localization` and `Camera Redirection`.
+
+By sound localization you would be able to trace accurately the direction of the incoming noise specially in the case of an emergency. Moreover, By having the exacts coordinate of the sound you would be able to redirect the camera to direction of the sound.
+
+This innovative approach would allow you to override the weaknesses of audio and visual detection, by having an implementation that validates both the sounds in the environment and the actions occurring `Cross Validation and Referral System`.
+
 
 # Setup
 
