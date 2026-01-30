@@ -207,6 +207,7 @@ This is an `IoT` solution that collects the sounds of an environment and tries t
 To implement this project the main hardware utilized are `ICS-43434` Mic wired to an ESP32 `ESP32 WROOM / ESP32_DevKitc_v4` connecting to a `websocket server` running `CLAP` a `CRNN` model.
 
 - **SetUp**
+
 To replicate this project follow these steps :
 - [ ] Apply the [File 5: Hardware & Software & Unit-Test Requirement]().
   - Installs the required software, hardware, and creates the development environment.  
