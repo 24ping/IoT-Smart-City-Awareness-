@@ -71,7 +71,7 @@ The [Figure 8: IoT Node Status](Documentation/Images/ESP_2_Server_Clap.png) disp
 
 ![Figure 8](Documentation/Images/ESP_2_Server_Clap.png)
 
-The final run is to examine the connections to the server and see if the node is connected, the `CLAP` model is initialized, and that the sounds are being transcribed. The [Figure 9: (Clap Model and IoT Client Logs at the Server]()
+The final run is to examine the connections to the server and see if the node is connected, the `CLAP` model is initialized, and that the sounds are being transcribed. The [Figure 9: Clap Model and IoT Client Logs at the Server](Documentation/Images/Server_Esp_Clap_Init.png)
 
 ![Figure 9](Documentation/Images/Server_Esp_Clap_Init.png)
 
@@ -148,10 +148,83 @@ This innovative approach would allow you to override the weaknesses of audio and
 
 
 # Setup
+This step includes the instructions to replicate this project, which are:
+- [ ] Hardware Requirement.
+- [ ] Software Requirement.
+- [ ] Unit - Tests.
+- [ ] Project Clowned.
+- [ ] Development Environment.
+- [ ] Default Global Variables.
+- [ ] Run the Commands.
+
+- **Hardware Requirement + Software Requirement + Unit - Tests**
+  
+The first three steps can be found at [File 1: Hardware & Software & Unit-Test Requirement]() for full detailed step by step instruction to replicate the project Hardware, software, as well as validating the implementation through unit tests.
+
+- **Project Clowned +  Development Environment + Default Global Variables**
+
+Once the project is clowned, and your preferred `IDE` is chosen for compiling the `ESP32` code change the current default global variable for the `ESP32`  configuration files.
+
+In the [File 2: ESP Main Configuration File](Source-Code/Sound-Classification/Esp32/Mic_esp_config.ino) change the `WIFI_SSID` and `WIFI_PASSWORD` to your current network configuration details. Then change the `WS_SERVER_HOST` and `WS_SERVER_PORT` to your current sever coordinates.
+
+**`Notice!:`** this configuration is only used in a development phase and should be never used in production or pre-production phase.
+``` c++
+// ================= NETWORK CONFIGURATION =================
+const char* WIFI_SSID = "XXXXXX";           // Your WiFi SSID
+const char* WIFI_PASSWORD = "XXXXXX";       // Your WiFi Password
+
+// Server Address (Raspberry Pi/Ubuntu Machine)
+const char* WS_SERVER_HOST = "X.X.X.X"; 
+const uint16_t WS_SERVER_PORT = XXXX;
+```
+
+- **Run the Commands**
+
+Now using your terminal access the directory where the `Python Server` file configuration is located in your machine:[File 3: Python Server Main Configuration File](Source-Code/Sound-Classification/Server/ClapServer.py), and run the command bellow to host your server in your current machine.
+
+```bash
+python ClapServer.py
+```
+
+Next access your IDE, and create a new project that has the files in this folder; [Folder 1: All the ESP32 Configuration Files](Source-Code/Sound-Classification/Esp32), and then compile this file; [File 4: The Main ESP32 Configuration File ](Source-Code/Sound-Classification/Esp32/Mic_esp_config.ino) so that it will be uploaded to your `ESP32` hardware. The [Figure 13: ESP32 IDE Project]() displays how your IDE should look like after creating the new project folder with all the required configuration files and highlights the `upload` button to compile and upload it to the `ESP32` . 
+
+![Figure 13: ESP32 IDE Project](Documentation/Images/Arduino_IDE.png)
+
+Now you should be able to see your `Server` hosted and the `Iot` client connected. 
+
+![Figure 8](Documentation/Images/ESP_2_Server_Clap.png)
+![Figure 9](Documentation/Images/Server_Esp_Clap_Init.png)
+
+
 
 # File Structure
 
 # Tl;DR
 - **Main Idea**
-- **SetUp**
 
+This is an `IoT` solution that collects the sounds of an environment and tries to identify the type of events occurring in that environment, mainly dangerous events to achieve environment awareness. 
+
+To implement this project the main hardware utilized are `ICS-43434` Mic wired to an ESP32 `ESP32 WROOM / ESP32_DevKitc_v4` connecting to a `websocket server` running `CLAP` a `CRNN` model.
+
+- **SetUp**
+To replicate this project follow these steps :
+- [ ] Apply the [File 5: Hardware & Software & Unit-Test Requirement]().
+  - Installs the required software, hardware, and creates the development environment.  
+- [ ] Run the Python server at the [File 6: Python Server Main Configuration File](Source-Code/Sound-Classification/Server/ClapServer.py).
+
+    ``` Bash
+    python ClapServer.py
+    ```
+- [ ] Modify the `global network variables` at [File 7: ESP Main Configuration File](Source-Code/Sound-Classification/Esp32/Mic_esp_config.ino).
+
+    ``` c++
+    // ================= NETWORK CONFIGURATION =================
+    const char* WIFI_SSID = "XXXXXX";           // Your WiFi SSID
+    const char* WIFI_PASSWORD = "XXXXXX";       // Your WiFi Password
+
+    // Server Address (Raspberry Pi/Ubuntu Machine)
+    const char* WS_SERVER_HOST = "X.X.X.X"; 
+    const uint16_t WS_SERVER_PORT = XXXX;
+    ```
+
+- [ ] Compile the code of [Folder 1: All the ESP32 Configuration Files](Source-Code/Sound-Classification/Esp32) in your IDE.
