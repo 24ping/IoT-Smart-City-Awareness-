@@ -1,17 +1,17 @@
 # SmartCityAwareness
 
 ## Outline
-1. Introduction
+1. [Introduction](#introduction)
    - Summary on the purpose of the project and what it proposes. 
-2. Results
+2. [Results](#results)
    - Contains the results of the CLAP model.
-3. Future Work
+3. [Future Work](#future-work)
    - Enhancement that will push this project further ahead. 
-4. Setup
+4. [Setup](#setup)
    - Contains the Hardware, Software, Packages, and the tests to run and reproduce this project. 
-5. File Structure 
+5. [File Structure](#file-structure)
    - Describes what each directory holds and its benefit to the project.
-6. TLDR
+6. [TLDR](#tldr)
    - A shorter summary combining the Introduction, Setup, and the results to quickly run a reproduce the project
 
 # Introduction
@@ -228,4 +228,4 @@ To replicate this project follow these steps :
     const uint16_t WS_SERVER_PORT = XXXX;
     ```
 
-- [ ] Compile the code of [Folder 1: All the ESP32 Configuration Files](Source-Code/Sound-Classification/Esp32) in your IDE.
+- [ ] Compile the code of [Folder 2: All the ESP32 Configuration Files](Source-Code/Sound-Classification/Esp32) in your IDE.
