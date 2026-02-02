@@ -71,5 +71,13 @@ After cloning the project change the directory to the [Server Config Directory](
 ## Next Steps
 
 Once prerequisites are complete, proceed to:
-- **[ESP Setup](/Documentation/Setup/Server/)** - ESP32-specific setup and configuration.
-- **[Server Setup](/Documentation/Setup/Server/)** - Server-specific requirements.
+- **[ESP Setup](/Documentation/Setup/Esp32/Esp_Setup.md)** - ESP32-specific setup and configuration.
+- **[Server Setup](/Documentation/Setup/Server/Server_Setup.md)** - Server-specific requirements.
+- **[Integration Test](/Source-Code/Intergration-Tests/Esp2Server.ino)** - Final check that both `Server` and `ESP` are well connected. 
+
+### Integration-Test
+This is a test that ensures that both the `ESP` and the `Server` can communicate.
+
+1. Compile the [ESP Test Code](/Source-Code/Intergration-Tests/Esp2Server.ino).
+2. Launch the [Server Code](/Source-Code/Intergration-Tests/Server-Unit/TestServer.py) 
+3. Check the CLI for an active connection to the `IoT` Node.
