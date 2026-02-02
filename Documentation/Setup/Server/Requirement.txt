@@ -1,0 +1,19 @@
+# Core dependencies for CLAP real-time audio server
+websockets>=12.0
+numpy>=1.24.0
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# CLAP model
+msclap>=1.0.0
+
+# Alternative: Install CLAP from source if msclap is not available
+# git+https://github.com/microsoft/CLAP.git
+
+# Audio processing
+soundfile>=0.12.0
+librosa>=0.10.0
+
+# Optional but recommended for Raspberry Pi optimization
+# onnxruntime  # For model optimization (if converting CLAP to ONNX)
+# optimum      # For model quantization
