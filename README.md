@@ -159,7 +159,7 @@ This step includes the instructions to replicate this project, which are:
 
 - **Hardware Requirement + Software Requirement + Unit - Tests**
   
-The first three steps can be found at [File 1: Hardware & Software & Unit-Test Requirement]() for full detailed step by step instruction to replicate the project Hardware, software, as well as validating the implementation through unit tests.
+The first three steps can be found at [File 1: Hardware & Software & Unit-Test Requirement](/Documentation/Setup/Setup.md) for full detailed step by step instruction to replicate the project Hardware, software, as well as validating the implementation through unit tests.
 
 - **Project Clowned +  Development Environment + Default Global Variables**
 
@@ -198,6 +198,68 @@ Now you should be able to see your `Server` hosted and the `Iot` client connecte
 
 
 # File Structure
+
+```
+📦SmartCityAwareness                     // The Main director.
+ ┣ 📂Documentation   
+ ┃ ┣ 📂Audio                  
+ ┃ ┃ ┣ 📂CLAP_ESP_Server_Audio_Collected // Audio collected by the ESP32 and the MIC. 
+ ┃ ┃ ┃ ┣ 📜stream_20260118_234518.wav
+ ┃ ┃ ┃ ┣ 📜stream_20260119_000410.wav
+ ┃ ┃ ┃ ┣ 📜stream_20260119_000431.wav
+ ┃ ┃ ┃ ┣ 📜stream_20260119_000451.wav
+ ┃ ┃ ┃ ┣ 📜stream_20260119_000511.wav
+ ┃ ┃ ┃ ┗ 📜stream_20260119_000532.wav
+ ┃ ┃ ┗ 📂Unit_Test_Audio                // Audio used to Test the Model.
+ ┃ ┃ ┃ ┗ 📜Esp_Audio_Test_collect.wav
+ ┃ ┣ 📂Images                           // Images that are part of the `md` Files.
+ ┃ ┃ ┣ 📜Arduino_IDE.png
+ ┃ ┃ ┣ 📜Background_Noise_Results.png
+ ┃ ┃ ┣ 📜ESP_2_Server_Clap.png
+ ┃ ┃ ┣ 📜Esp_2_Server.png
+ ┃ ┃ ┣ 📜Esp_Mic_Wiring.png
+ ┃ ┃ ┣ 📜Full_Wiring_Config.png
+ ┃ ┃ ┣ 📜Logical_Archi.png
+ ┃ ┃ ┣ 📜Police_Sirens_Results.png
+ ┃ ┃ ┣ 📜Screams_Results.png
+ ┃ ┃ ┣ 📜Server_2_Esp.png
+ ┃ ┃ ┣ 📜Server_Esp_Clap_Init.png
+ ┃ ┃ ┣ 📜Server_Model_Loading.png
+ ┃ ┃ ┣ 📜Sound_Esp_2_Server.png
+ ┃ ┃ ┗ 📜Sound_Server_from_Esp.png
+ ┃ ┣ 📂Setup
+ ┃ ┃ ┣ 📂Esp32                         // Pre configuration of the ESP.
+ ┃ ┃ ┃ ┗ 📜Esp_Setup.md
+ ┃ ┃ ┣ 📂Server                        // Pre configuration of the Server.
+ ┃ ┃ ┃ ┣ 📜Requirement.txt
+ ┃ ┃ ┃ ┗ 📜Server_Setup.md
+ ┃ ┃ ┗ 📜Setup.md                      // Main configuration for both ESP and the Server.
+ ┣ 📂Source-Code
+ ┃ ┣ 📂Integration-Tests               // Folder of all the test for the Server and ESP.
+ ┃ ┃ ┣ 📂Esp-Unit
+ ┃ ┃ ┃ ┣ 📜EspOn.ino
+ ┃ ┃ ┃ ┗ 📜WiFi.ino
+ ┃ ┃ ┣ 📂Server-Unit
+ ┃ ┃ ┃ ┣ 📜ClapModel.py
+ ┃ ┃ ┃ ┗ 📜TestServer.py
+ ┃ ┃ ┗ 📜Esp2Server.ino             // Integration test for both ESP and Sever at one time.
+ ┃ ┣ 📂Sound-Classification         // Code to collect sound and classify it.
+ ┃ ┃ ┣ 📂Esp32                      // ESP code Configuration to be compiled.
+ ┃ ┃ ┃ ┣ 📜I2SSampler.cpp
+ ┃ ┃ ┃ ┣ 📜I2SSampler.h
+ ┃ ┃ ┃ ┗ 📜Mic_esp_config.ino
+ ┃ ┃ ┗ 📂Server                     // Server main code.
+ ┃ ┃ ┃ ┗ 📜ClapServer.py
+ ┃ ┗ 📂Sound-Collection             // Code to collect sound from ESP to the Server.
+ ┃ ┃ ┣ 📂Esp32
+ ┃ ┃ ┃ ┣ 📜I2SSampler.cpp
+ ┃ ┃ ┃ ┣ 📜I2SSampler.h
+ ┃ ┃ ┃ ┗ 📜Mic_esp_config.ino
+ ┃ ┃ ┗ 📂Server
+ ┃ ┃ ┃ ┗ 📜SoundServer.py
+ ┗ 📜README.md                      // You are here.
+```
+
 
 # Tl;DR
 - **Main Idea**
