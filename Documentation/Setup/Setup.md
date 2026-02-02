@@ -32,17 +32,30 @@ You are free to use any `IDE`, however if you are not fully familiar with embedd
 For the `Python environment setup`, if your machine paths are correctly loaded with Python packages and there is no version confusion, you don't need to go through the [Server Setup](#python-server-setup). If not, follow the below description, as it does adds up you machine permanently. 
 
 ### Arduino IDE Setup
+These steps were done in a `Linux` environment, so adapt these steps following your environment.  
 
 1. Download from [Arduino Official Site](https://www.arduino.cc/en/software)
 2. Install on your system (Windows/Mac/Linux)
-3. Add ESP32 board support via Board Manager
-4. Grant necessary permissions for USB port access on your OS
+3. install the `Libfuse` library:
+    ``` shell 
+    sudo apt-get install libfuse
+    ```
+4. Make the IDE executable:
+    ``` shell
+    chmod +x IDE-DOWNLOADED-FILE-NAME.AppImage 
+    ```
+5. Open the IDE:
+   1. If it doesnt want to open , run this command
+      ``` shell
+      ./IDE-DOWNLOADED-FILE-NAME.AppImage --no-sandbox
+      ```
 
-### Python Server Setup
+### Python Environment Setup
+After cloning the project change the directory to the [Server Config Directory](/Source-Code/Sound-Classification/Server).
 
 1. Navigate to the server directory:
     ```bash
-    cd Server
+    cd Source-Code/Sound-Classification/Server
     ```
 
 2. Create a virtual environment:
@@ -54,13 +67,9 @@ For the `Python environment setup`, if your machine paths are correctly loaded w
     - **Linux/Mac**: `source venv/bin/activate`
     - **Windows**: `venv\Scripts\activate`
 
-4. Install dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
 
 ## Next Steps
 
 Once prerequisites are complete, proceed to:
-- **[ESP Folder](../ESP/)** - ESP32-specific setup and configuration
-- **[Server Folder](../Server/)** - Server-specific requirements
+- **[ESP Setup](/Documentation/Setup/Server/)** - ESP32-specific setup and configuration.
+- **[Server Setup](/Documentation/Setup/Server/)** - Server-specific requirements.
