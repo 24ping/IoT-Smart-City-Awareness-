@@ -200,7 +200,7 @@ Now you should be able to see your `Server` hosted and the `Iot` client connecte
 # File Structure
 
 ```
-📦SmartCityAwareness                     // The Main director.
+📦SmartCityAwareness                     // The Main directory.
  ┣ 📂Documentation   
  ┃ ┣ 📂Audio                  
  ┃ ┃ ┣ 📂CLAP_ESP_Server_Audio_Collected // Audio collected by the ESP32 and the MIC. 
