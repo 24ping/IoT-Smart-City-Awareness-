@@ -3,15 +3,17 @@
 ## Outline
 1. [Introduction](#introduction)
    - Summary on the purpose of the project and what it proposes. 
-2. [Results](#results)
+2. [Architectures](#architectures)
+   - Contains the design decisions for the implementation.
+3. [Results](#results)
    - Contains the results of the CLAP model.
-3. [Future Work](#future-work)
+4. [Future Work](#future-work)
    - Enhancement that will push this project further ahead. 
-4. [Setup](#setup)
+5. [Setup](#setup)
    - Contains the Hardware, Software, Packages, and the tests to run and reproduce this project. 
-5. [File Structure](#file-structure)
+6. [File Structure](#file-structure)
    - Describes what each directory holds and its benefit to the project.
-6. [TLDR](#tldr)
+7. [TLDR](#tldr)
    - A shorter summary combining the Introduction, Setup, and the results to quickly run a reproduce the project
 
 # Introduction
@@ -28,6 +30,19 @@ After loading up the model and the python server is up an running, if an IoT nod
 The logical and high level architecture of the IoT solution is attached below as [Figure 1: Logical Architecture](Documentation/Images/Logical_Archi.png)
 
 ![Figure 1:Logical Architecture](Documentation/Images/Logical_Archi.png)
+
+# Architectures
+- The design paradigm for the sound being collected from the Microphone passing through the ESP32 to the far edge server.
+
+![Figure A: Microphone ESP sound processing mechanism](Documentation/Images/MictoESPArchitecturalDesign.png)
+
+- The design paradigm for handling the network connection initialization and transmission from local ESP to an edge server.
+
+![Figure B: IoT Node Connection Management Flow](Documentation/Images/IoTNodeConnectionManagementFlow.png)
+
+- The design paradigm for handling per connection to the far edge server, and model response to the sounds collected.
+
+![Figure C: Far Edge Server Threads](Documentation/Images/Far-EdgeServerNodeThreads.png) 
 
 # Results
 1. **ESP32 and Server Configuration**
